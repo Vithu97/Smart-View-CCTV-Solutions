@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Lock, ShieldCheck } from 'lucide-react';
 import { apiRequest, COMPANY_DETAILS } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -99,13 +99,6 @@ export default function AdminLoginPage() {
             </button>
           </div>
         </div>
-
-        <p style={{ textAlign: 'center', fontSize: '0.84rem', color: '#64748b', marginTop: 16 }}>
-          Customer?{' '}
-          <Link to="/customer/login" style={{ color: '#0284c7', fontWeight: 600 }}>
-            Sign in to Customer Dashboard
-          </Link>
-        </p>
       </div>
     </div>
   );

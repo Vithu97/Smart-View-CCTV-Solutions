@@ -1,5 +1,8 @@
+import { handleStaticApi } from './staticStore';
+
 const TOKEN_KEY = 'smartview_cctv_token';
 const USER_KEY = 'smartview_cctv_user';
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -25,6 +28,15 @@ export function clearAuthSession() {
 }
 
 export async function apiRequest(path, options = {}) {
+  const isGitHubPages =
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('github.io') &&
+    !import.meta.env.VITE_API_URL;
+
+  if (isGitHubPages) {
+    return handleStaticApi(path, options);
+  }
+
   const token = getStoredToken();
   const headers = {
     'Content-Type': 'application/json',
@@ -35,16 +47,27 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`/api${path}`, {
-    ...options,
-    headers,
-  });
+  try {
+    const response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+    });
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(data.error || `Request failed (${response.status})`);
+    if (response.status === 405) {
+      return handleStaticApi(path, options);
+    }
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || `Request failed (${response.status})`);
+    }
+    return data;
+  } catch (err) {
+    if (err instanceof TypeError) {
+      return handleStaticApi(path, options);
+    }
+    throw err;
   }
-  return data;
 }
 
 export const COMPANY_DETAILS = {
