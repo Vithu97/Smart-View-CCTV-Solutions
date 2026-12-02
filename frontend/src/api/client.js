@@ -53,11 +53,14 @@ export async function apiRequest(path, options = {}) {
       headers,
     });
 
-    if (response.status === 405) {
+    const data = await response.json().catch(() => ({}));
+    if (
+      (response.status === 404 || response.status === 405) &&
+      !data.error
+    ) {
       return handleStaticApi(path, options);
     }
 
-    const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       throw new Error(data.error || `Request failed (${response.status})`);
     }
