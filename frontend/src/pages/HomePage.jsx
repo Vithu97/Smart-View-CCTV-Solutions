@@ -20,7 +20,7 @@ const DEFAULT_SLIDES = [
     badge: '24/7 Full-Color Night Vision',
     title: 'HD & 4MP IP ColorVu Surveillance',
     subtitle: 'Crystal-clear day & night footage with weatherproof IP67 outdoor cameras.',
-    image: '/logo.jpg',
+    image: `${import.meta.env.BASE_URL}logo.jpg`,
     isLogo: true,
   },
   {
@@ -34,6 +34,118 @@ const DEFAULT_SLIDES = [
     title: 'Complete Home & Business Packages',
     subtitle: 'Clean concealed cabling, NVR/DVR setup, and up to 36 months warranty.',
     image: null,
+  },
+];
+
+const FALLBACK_PRODUCTS = [
+  {
+    id: 1,
+    name: '4MP ColorVu Bullet IP Camera',
+    category: 'IP Camera',
+    brand: 'Hikvision',
+    model_number: 'DS-2CD1047G2-LU',
+    price: 19500,
+    warranty_months: 24,
+    specs: '4MP 2K Resolution | 24/7 Full-Color Night Vision | Built-in Mic | IP67 Weatherproof | PoE',
+    description: 'High-clarity outdoor bullet camera with warm supplemental lighting for vivid color video even in low light.',
+    image_url: null,
+  },
+  {
+    id: 2,
+    name: '2MP Indoor Dome HD Camera',
+    category: 'HD Camera',
+    brand: 'Hikvision',
+    model_number: 'DS-2CE76D0T-EXIPF',
+    price: 7800,
+    warranty_months: 24,
+    specs: '1080p Full HD | 20m Smart IR Night Vision | 2.8mm Wide Lens | Compact Indoor Dome',
+    description: 'Reliable indoor dome camera ideal for homes, offices, and retail counters.',
+    image_url: null,
+  },
+  {
+    id: 3,
+    name: '8-Channel PoE NVR Recorder',
+    category: 'NVR / DVR',
+    brand: 'Hikvision',
+    model_number: 'DS-7608NI-Q1/8P',
+    price: 38500,
+    warranty_months: 36,
+    specs: '8 PoE Ports | Up to 8MP Recording | H.265+ Compression | HDMI/VGA Output | Mobile App Ready',
+    description: 'Plug-and-play 8-channel Network Video Recorder with built-in PoE switch and remote mobile playback.',
+    image_url: null,
+  },
+  {
+    id: 4,
+    name: '4G Solar PTZ Smart Camera',
+    category: 'Solar / Wi-Fi',
+    brand: 'EZVIZ / Dahua',
+    model_number: 'SC-4G-PTZ360',
+    price: 29500,
+    warranty_months: 12,
+    specs: '3MP QHD | Solar Panel + Battery | 355° Pan / 90° Tilt | 4G SIM Support | Two-Way Audio',
+    description: 'Wire-free solar-powered 4G camera for farms, construction sites, and remote gates without Wi-Fi.',
+    image_url: null,
+  },
+];
+
+const FALLBACK_PACKAGES = [
+  {
+    id: 1,
+    name: 'Smart Wi-Fi PTZ Dual Pack',
+    category: 'Smart Wi-Fi',
+    cameras_count: 2,
+    resolution: '3MP Pan/Tilt + Two-Way Audio',
+    storage: '256GB MicroSD (2x 128GB)',
+    price: 39500,
+    warranty_months: 12,
+    description: 'Quick wireless installation with 360-degree tracking, siren alarm, and cloud/SD recording.',
+    image_url: null,
+  },
+  {
+    id: 2,
+    name: 'Starter Home 4-Cam HD Kit',
+    category: 'Home Security',
+    cameras_count: 4,
+    resolution: '2MP Full HD ColorVU',
+    storage: '1TB Surveillance HDD',
+    price: 68500,
+    warranty_months: 24,
+    description: '4 Full-Color Night Vision cameras, 4CH DVR, 1TB HDD, mobile app setup, and clean cabling across Chavakachcheri.',
+    image_url: null,
+  },
+  {
+    id: 3,
+    name: 'Pro Business 8-Cam IP PoE',
+    category: 'Commercial',
+    cameras_count: 8,
+    resolution: '4MP 2K IP PoE',
+    storage: '2TB Surveillance HDD',
+    price: 148000,
+    warranty_months: 36,
+    description: '8 weatherproof IP67 PoE dome & bullet cameras, 8CH NVR, 2TB HDD, motion alerts, and remote desktop/mobile viewing.',
+    image_url: null,
+  },
+  {
+    id: 4,
+    name: 'Enterprise 16-Cam Warehouse',
+    category: 'Industrial',
+    cameras_count: 16,
+    resolution: '5MP Ultra HD AI',
+    storage: '4TB Surveillance HDD',
+    price: 285000,
+    warranty_months: 36,
+    description: '16 AI human/vehicle detection cameras, 16CH NVR, 4TB HDD, UPS backup ready, and priority on-site support.',
+    image_url: null,
+  },
+];
+
+const FALLBACK_ANNOUNCEMENTS = [
+  {
+    id: 1,
+    title: 'Free Site Survey in Chavakachcheri & Jaffna Peninsula',
+    message: 'Book any 4-camera or 8-camera CCTV package this month and receive a complimentary on-site security assessment and mobile app setup. Call 078 8939 927.',
+    priority: 'promo',
+    created_at: new Date().toISOString(),
   },
 ];
 
@@ -77,7 +189,12 @@ export default function HomePage() {
           setAnnouncements(anns);
         }
       } catch (err) {
-        console.error(err);
+        console.warn('Using static fallback catalog:', err.message);
+        if (active) {
+          setPackages(FALLBACK_PACKAGES);
+          setProducts(FALLBACK_PRODUCTS);
+          setAnnouncements(FALLBACK_ANNOUNCEMENTS);
+        }
       } finally {
         if (active) setLoading(false);
       }

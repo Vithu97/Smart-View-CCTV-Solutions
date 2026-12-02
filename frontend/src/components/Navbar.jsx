@@ -18,7 +18,7 @@ export default function Navbar() {
           <Link to="/" className="brand">
             <div className="brand-icon" style={{ overflow: 'hidden', background: '#ffffff' }}>
               <img
-                src="/logo.jpg"
+                src={`${import.meta.env.BASE_URL}logo.jpg`}
                 alt={COMPANY_DETAILS.name}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
