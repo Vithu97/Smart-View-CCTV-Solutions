@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, ShieldCheck } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { apiRequest, COMPANY_DETAILS } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -42,14 +42,20 @@ export default function AdminLoginPage() {
           <div
             className="brand-icon"
             style={{
-              margin: '0 auto',
-              width: 52,
-              height: 52,
-              borderRadius: 14,
-              background: 'linear-gradient(135deg, #0b132b, #0284c7)',
+              margin: '0 auto 10px',
+              width: 76,
+              height: 76,
+              borderRadius: 16,
+              background: '#ffffff',
+              overflow: 'hidden',
+              border: '1px solid #e2e8f0',
             }}
           >
-            <ShieldCheck size={26} />
+            <img
+              src={`${import.meta.env.BASE_URL}logo.jpg`}
+              alt={COMPANY_DETAILS.name}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
           </div>
           <h1>Admin Login</h1>
           <p>{COMPANY_DETAILS.name} — Management Control Center</p>
