@@ -30,11 +30,6 @@ export default function AdminLoginPage() {
     }
   };
 
-  const fillDefaultAdmin = () => {
-    setEmail('smartviewcctvsolution07@gmail.com');
-    setPassword('Admin@123');
-  };
-
   return (
     <div className="auth-page">
       <div className="auth-card">
@@ -92,19 +87,6 @@ export default function AdminLoginPage() {
             <Lock size={16} /> {loading ? 'Signing in...' : 'Sign In to Admin Dashboard'}
           </button>
         </form>
-
-        <div className="demo-box">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-            <div>
-              <strong>Default Admin Login:</strong>
-              <div>smartviewcctvsolution07@gmail.com</div>
-              <div>Password: Admin@123</div>
-            </div>
-            <button type="button" className="btn btn-sm btn-outline" onClick={fillDefaultAdmin}>
-              Auto-Fill
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

@@ -200,8 +200,13 @@ export default function HomePage() {
       }
     }
     loadPublicData();
+    const handleRefresh = () => loadPublicData();
+    window.addEventListener('focus', handleRefresh);
+    window.addEventListener('storage', handleRefresh);
     return () => {
       active = false;
+      window.removeEventListener('focus', handleRefresh);
+      window.removeEventListener('storage', handleRefresh);
     };
   }, []);
 
