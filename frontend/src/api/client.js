@@ -4,6 +4,18 @@ const TOKEN_KEY = 'smartview_cctv_token';
 const USER_KEY = 'smartview_cctv_user';
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
+export function resolveImageUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  if (url.startsWith('/uploads/') && import.meta.env.VITE_API_URL) {
+    const origin = import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '');
+    return `${origin}${url}`;
+  }
+  return url;
+}
+
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY);
 }

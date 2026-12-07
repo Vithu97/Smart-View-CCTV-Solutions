@@ -13,7 +13,7 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
-import { apiRequest, COMPANY_DETAILS } from '../api/client';
+import { apiRequest, COMPANY_DETAILS, resolveImageUrl } from '../api/client';
 
 const DEFAULT_SLIDES = [
   {
@@ -216,7 +216,7 @@ export default function HomePage() {
         badge: s.badge || 'Featured',
         title: s.title,
         subtitle: s.subtitle || '',
-        image: s.image_url,
+        image: resolveImageUrl(s.image_url),
       }));
     }
     const uploadedSlides = [
@@ -226,7 +226,7 @@ export default function HomePage() {
           badge: p.category || 'CCTV Product',
           title: p.name,
           subtitle: `LKR ${Number(p.price).toLocaleString()} • ${p.warranty_months} Months Warranty`,
-          image: p.image_url,
+          image: resolveImageUrl(p.image_url),
           product: p,
         })),
       ...packages
@@ -235,7 +235,7 @@ export default function HomePage() {
           badge: pkg.category || 'Installation Package',
           title: pkg.name,
           subtitle: `LKR ${Number(pkg.price).toLocaleString()} • ${pkg.cameras_count} Cameras`,
-          image: pkg.image_url,
+          image: resolveImageUrl(pkg.image_url),
           pkg,
         })),
     ];
@@ -520,7 +520,7 @@ export default function HomePage() {
                     >
                       {prod.image_url ? (
                         <img
-                          src={prod.image_url}
+                          src={resolveImageUrl(prod.image_url)}
                           alt={prod.name}
                           style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                         />
@@ -608,7 +608,7 @@ export default function HomePage() {
                         }}
                       >
                         <img
-                          src={pkg.image_url}
+                          src={resolveImageUrl(pkg.image_url)}
                           alt={pkg.name}
                           style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                         />
@@ -733,7 +733,7 @@ export default function HomePage() {
             >
               {selectedProduct.image_url ? (
                 <img
-                  src={selectedProduct.image_url}
+                  src={resolveImageUrl(selectedProduct.image_url)}
                   alt={selectedProduct.name}
                   style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 />
