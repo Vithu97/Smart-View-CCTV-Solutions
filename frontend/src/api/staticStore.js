@@ -1,4 +1,5 @@
-const STORE_KEY = 'smartview_cctv_static_store_v1';
+const STORE_KEY = 'smartview_cctv_static_store_v2';
+const BASE = import.meta.env.BASE_URL || '/';
 
 const INITIAL_DATA = {
   packages: [
@@ -28,7 +29,7 @@ const INITIAL_DATA = {
       warranty_months: 24,
       description:
         '4 Full-Color Night Vision cameras, 4CH DVR, 1TB HDD, mobile app setup, and clean cabling across Chavakachcheri.',
-      image_url: null,
+      image_url: `${BASE}uploads/1796136704386_IMG-20241020-WA0018.jpg`,
       is_active: 1,
       created_at: '2026-12-01T08:00:00.000Z',
     },
@@ -75,7 +76,7 @@ const INITIAL_DATA = {
       specs: '4MP 2K Resolution | 24/7 Full-Color Night Vision | Built-in Mic | IP67 Weatherproof | PoE',
       description:
         'High-clarity outdoor bullet camera with warm supplemental lighting for vivid color video even in low light.',
-      image_url: null,
+      image_url: `${BASE}uploads/1796124401092_IMG-20241020-WA0018.jpg`,
       is_active: 1,
       created_at: '2026-12-01T08:00:00.000Z',
     },
@@ -89,12 +90,12 @@ const INITIAL_DATA = {
       warranty_months: 24,
       specs: '1080p Full HD | 20m Smart IR Night Vision | 2.8mm Wide Lens | Compact Indoor Dome',
       description: 'Reliable indoor dome camera ideal for homes, offices, and retail counters.',
-      image_url: null,
+      image_url: `${BASE}uploads/1796630102739_IMG-20241020-WA0016.jpg`,
       is_active: 1,
       created_at: '2026-12-01T08:00:00.000Z',
     },
     {
-      id: 3,
+      "id": 3,
       name: '8-Channel PoE NVR Recorder',
       category: 'NVR / DVR',
       brand: 'Hikvision',
@@ -104,7 +105,7 @@ const INITIAL_DATA = {
       specs: '8 PoE Ports | Up to 8MP Recording | H.265+ Compression | HDMI/VGA Output | Mobile App Ready',
       description:
         'Plug-and-play 8-channel Network Video Recorder with built-in PoE switch and remote mobile playback.',
-      image_url: null,
+      image_url: `${BASE}uploads/1796630111747_IMG-20250326-WA0043.jpg`,
       is_active: 1,
       created_at: '2026-12-01T08:00:00.000Z',
     },
@@ -119,7 +120,7 @@ const INITIAL_DATA = {
       specs: '3MP QHD | Solar Panel + Battery | 355° Pan / 90° Tilt | 4G SIM Support | Two-Way Audio',
       description:
         'Wire-free solar-powered 4G camera for farms, construction sites, and remote gates without Wi-Fi.',
-      image_url: null,
+      image_url: `${BASE}uploads/1796630128513_IMG-20250510-WA0009.jpg`,
       is_active: 1,
       created_at: '2026-12-01T08:00:00.000Z',
     },
