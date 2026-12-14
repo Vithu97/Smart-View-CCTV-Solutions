@@ -1,4 +1,4 @@
-import { handleStaticApi } from './staticStore';
+import { handleFirebaseApi } from './firebaseStore';
 
 const TOKEN_KEY = 'smartview_cctv_token';
 const USER_KEY = 'smartview_cctv_user';
@@ -46,7 +46,7 @@ export async function apiRequest(path, options = {}) {
     !import.meta.env.VITE_API_URL;
 
   if (isGitHubPages) {
-    return handleStaticApi(path, options);
+    return handleFirebaseApi(path, options);
   }
 
   const token = getStoredToken();
@@ -70,7 +70,7 @@ export async function apiRequest(path, options = {}) {
       (response.status === 404 || response.status === 405) &&
       !data.error
     ) {
-      return handleStaticApi(path, options);
+      return handleFirebaseApi(path, options);
     }
 
     if (!response.ok) {
@@ -79,7 +79,7 @@ export async function apiRequest(path, options = {}) {
     return data;
   } catch (err) {
     if (err instanceof TypeError) {
-      return handleStaticApi(path, options);
+      return handleFirebaseApi(path, options);
     }
     throw err;
   }
