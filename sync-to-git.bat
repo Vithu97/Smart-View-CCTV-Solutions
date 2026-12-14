@@ -2,13 +2,11 @@
 title SmartView - Sync to GitHub
 cd /d "%~dp0"
 set "PATH=C:\Program Files\Git\cmd;%PATH%"
-if exist "backend\uploads" (
-  if not exist "frontend\public\uploads" mkdir "frontend\public\uploads"
-  xcopy /Y /Q "backend\uploads\*" "frontend\public\uploads\" >nul
-)
+echo Exporting latest MySQL catalog and photos...
+node backend\src\exportToStatic.js
 git add .
-git commit -m "Auto sync SmartView updates"
+git commit -m "Sync SmartView catalog, photos, and updates"
 git push origin main
 echo.
-echo Done! Changes pushed to GitHub and GitHub Pages will auto-update.
+echo Done! GitHub Pages will auto-update across all devices in ~1 minute.
 pause
