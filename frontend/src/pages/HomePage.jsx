@@ -201,10 +201,12 @@ export default function HomePage() {
     }
     loadPublicData();
     const handleRefresh = () => loadPublicData();
+    const pollTimer = setInterval(loadPublicData, 5000);
     window.addEventListener('focus', handleRefresh);
     window.addEventListener('storage', handleRefresh);
     return () => {
       active = false;
+      clearInterval(pollTimer);
       window.removeEventListener('focus', handleRefresh);
       window.removeEventListener('storage', handleRefresh);
     };

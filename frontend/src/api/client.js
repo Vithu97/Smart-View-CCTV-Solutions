@@ -1,4 +1,4 @@
-import { handleStaticApi } from './staticStore';
+import { handleFirebaseApi } from './firebaseStore';
 
 const TOKEN_KEY = 'smartview_cctv_token';
 const USER_KEY = 'smartview_cctv_user';
@@ -9,9 +9,16 @@ export function resolveImageUrl(url) {
   if (url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
-  if (url.startsWith('/uploads/') && import.meta.env.VITE_API_URL) {
-    const origin = import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '');
-    return `${origin}${url}`;
+  const base = import.meta.env.BASE_URL || '/';
+  if (url.startsWith('/Smart-View-CCTV-Solutions/uploads/') && base === '/') {
+    return url.replace('/Smart-View-CCTV-Solutions', '');
+  }
+  if (url.startsWith('/uploads/')) {
+    if (import.meta.env.VITE_API_URL) {
+      const origin = import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '');
+      return `${origin}${url}`;
+    }
+    return `${base}uploads/${url.slice('/uploads/'.length)}`;
   }
   return url;
 }
@@ -40,13 +47,8 @@ export function clearAuthSession() {
 }
 
 export async function apiRequest(path, options = {}) {
-  const isGitHubPages =
-    typeof window !== 'undefined' &&
-    window.location.hostname.endsWith('github.io') &&
-    !import.meta.env.VITE_API_URL;
-
-  if (isGitHubPages) {
-    return handleStaticApi(path, options);
+  if (!import.meta.env.VITE_API_URL) {
+    return handleFirebaseApi(path, options);
   }
 
   const token = getStoredToken();
@@ -70,7 +72,7 @@ export async function apiRequest(path, options = {}) {
       (response.status === 404 || response.status === 405) &&
       !data.error
     ) {
-      return handleStaticApi(path, options);
+      return handleFirebaseApi(path, options);
     }
 
     if (!response.ok) {
@@ -79,7 +81,7 @@ export async function apiRequest(path, options = {}) {
     return data;
   } catch (err) {
     if (err instanceof TypeError) {
-      return handleStaticApi(path, options);
+      return handleFirebaseApi(path, options);
     }
     throw err;
   }
